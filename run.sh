@@ -5,4 +5,4 @@ cd "$(dirname "$0")"
 if [ ! -f target/invoicing.jar ]; then
   mvn -B -q -DskipTests package
 fi
-exec java -Djava.locale.providers=COMPAT --add-opens java.base/java.util=ALL-UNNAMED -jar target/invoicing.jar "$@"
+exec java -jar target/invoicing.jar "$@"

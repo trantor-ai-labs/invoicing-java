@@ -72,6 +72,10 @@ public class ExportTest {
         ArrayList<String> grown = new ArrayList<>();
         grown.add("x");
         assertThat(ListDiagnostics.describe(grown), is("size=1 capacity=10"));
+        for (int i = 0; i < 10; i++) {
+            grown.add("y");
+        }
+        assertThat(ListDiagnostics.capacityOf(grown), is(15));
     }
 
     @Test

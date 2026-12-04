@@ -1,0 +1,5 @@
+Alpenwerk AG           CHF  1 order(s) SFr. 3'347.96
+Lone Star Supply       USD  1 order(s) $553.12
+Maison Dupont          EUR  2 order(s) 2 555,40 €
+Thames Traders         GBP  1 order(s) £176.99
+orders: size=5 capacity=10

@@ -25,23 +25,15 @@ still starts with `java -jar`.
 
 ## Run
 
-Currency text keeps the Java 8 shapes (French grouping spaces, `SFr.`, US accounting negatives).
-That needs the JDK 17 compatibility locale data, and the in-memory order buffer reports its
-capacity by reading `ArrayList`, which needs one module opened:
-
 ```bash
-java -Djava.locale.providers=COMPAT --add-opens java.base/java.util=ALL-UNNAMED \
-  -jar target/invoicing.jar render samples/order-1001.csv
-java -Djava.locale.providers=COMPAT --add-opens java.base/java.util=ALL-UNNAMED \
-  -jar target/invoicing.jar export-xml samples/order-1001.csv
-java -Djava.locale.providers=COMPAT --add-opens java.base/java.util=ALL-UNNAMED \
-  -jar target/invoicing.jar export-xml samples/order-1001.csv out.xml
-java -Djava.locale.providers=COMPAT --add-opens java.base/java.util=ALL-UNNAMED \
-  -jar target/invoicing.jar summary samples/
+java -jar target/invoicing.jar render samples/order-1001.csv        # print the invoice
+java -jar target/invoicing.jar export-xml samples/order-1001.csv    # invoice as XML on stdout
+java -jar target/invoicing.jar export-xml samples/order-1001.csv out.xml
+java -jar target/invoicing.jar summary samples/                     # totals per customer
 ```
 
 `./run.sh render samples/order-1001.csv` does the same and builds the jar first if it is missing.
-The `Dockerfile` packages the jar on `eclipse-temurin:17-jre` and passes those flags:
+The `Dockerfile` packages the jar on `eclipse-temurin:17-jre`:
 
 ```bash
 docker build -t invoicing . && docker run --rm invoicing render samples/order-1002.csv

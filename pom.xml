@@ -112,9 +112,24 @@
         <version>3.2.5</version>
         <configuration>
           <reportsDirectory>${project.build.directory}/surefire-reports</reportsDirectory>
-          <!-- COMPAT keeps Java 8 currency text. java.util must be open for list-capacity diagnostics. -->
-          <argLine>@{argLine} -Djava.locale.providers=COMPAT --add-opens java.base/java.util=ALL-UNNAMED</argLine>
+          <argLine>@{argLine}</argLine>
         </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-failsafe-plugin</artifactId>
+        <version>3.2.5</version>
+        <configuration>
+          <argLine></argLine>
+        </configuration>
+        <executions>
+          <execution>
+            <goals>
+              <goal>integration-test</goal>
+              <goal>verify</goal>
+            </goals>
+          </execution>
+        </executions>
       </plugin>
       <plugin>
         <groupId>org.jacoco</groupId>

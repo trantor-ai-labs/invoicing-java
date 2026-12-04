@@ -54,7 +54,7 @@ Rows that cannot be read are skipped and reported with their line number.
 ## Layout
 
 - `model` holds customers, orders, order lines and invoices.
-- `pricing` holds the VAT table and the discount rules (`src/main/resources/rules/discounts.js`).
+- `pricing` holds the VAT table and the discount rules. The thresholds still live in `src/main/resources/rules/discounts.js`. `DiscountRules` reads that file itself; Nashorn and `javax.script` are not used.
 - `io` holds the CSV parser and importer and the in-memory repository.
 - `render` and `xml` write the invoice as text and as XML.
 - `Cli` is the command line entry point.
